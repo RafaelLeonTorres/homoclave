@@ -1,0 +1,43 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- La librería no tiene dependencias: todo lo que usa viene en .NET (System.Text.Json y DataAnnotations). -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <RootNamespace>Homoclave</RootNamespace>
+    <IsAotCompatible>true</IsAotCompatible>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <AnalysisLevel>latest-recommended</AnalysisLevel>
+  </PropertyGroup>
+
+  <!-- Paquete NuGet -->
+  <PropertyGroup>
+    <PackageId>Homoclave</PackageId>
+    <Version>1.0.0</Version>
+    <Authors>Rafael León Torres</Authors>
+    <Description>Valida la CURP y el RFC de México: formato, fecha, entidad y dígito verificador; comprueba que correspondan a los datos de una persona y calcula la CURP y el RFC probables. Sin dependencias. Validate Mexican CURP and RFC identifiers.</Description>
+    <PackageTags>curp;rfc;mexico;sat;renapo;validacion;validator;homoclave</PackageTags>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/RafaelLeonTorres/homoclave</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/RafaelLeonTorres/homoclave</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageIcon>icono.png</PackageIcon>
+    <PackageReleaseNotes>https://github.com/RafaelLeonTorres/homoclave/blob/main/CHANGELOG.md</PackageReleaseNotes>
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <EmbedUntrackedSources>true</EmbedUntrackedSources>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+    <EnablePackageValidation>true</EnablePackageValidation>
+  </PropertyGroup>
+
+  <!-- El README del paquete es aparte: nuget.org no dibuja el HTML ni las imágenes relativas del README de GitHub. -->
+  <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="\" />
+    <None Include="..\..\docs\icono.png" Pack="true" PackagePath="\" Visible="false" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Homoclave.Tests" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,50 @@
+# En cada pull request y en cada push a main: compila, prueba en .NET 8, 10 y 11 (en Linux y en Windows), corre el
+# ejemplo y arma el paquete, que queda como artefacto de la ejecución.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  probar:
+    name: Probar (${{ matrix.sistema }})
+    strategy:
+      matrix:
+        sistema: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.sistema }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-dotnet@v5
+        with:
+          # El SDK de global.json (11) compila; los runtimes 8 y 10 son para correr las pruebas.
+          dotnet-version: |
+            8.0.x
+            10.0.x
+          global-json-file: global.json
+      - name: Restaurar
+        run: dotnet restore Homoclave.slnx
+      - name: Compilar
+        run: dotnet build Homoclave.slnx --no-restore --configuration Release
+      - name: Probar
+        run: dotnet test Homoclave.slnx --no-build --configuration Release
+      - name: Correr el ejemplo
+        run: dotnet run --project samples/Homoclave.Ejemplo --no-build --configuration Release
+
+  paquete:
+    name: Paquete NuGet
+    needs: probar
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-dotnet@v5
+        with:
+          global-json-file: global.json
+      - name: Empaquetar
+        run: dotnet pack src/Homoclave/Homoclave.csproj --configuration Release --output artifacts
+      - uses: actions/upload-artifact@v7
+        with:
+          name: paquete
+          path: artifacts/*
+          if-no-files-found: error

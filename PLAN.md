@@ -72,16 +72,17 @@ Dónde vive cada cosa:
 
 - [Instructivo Normativo para la asignación de la CURP](https://dof.gob.mx/nota_detalle.php?codigo=5526717) (DOF, 18 de junio de 2018) y su [modificación](https://dof.gob.mx/nota_detalle.php?codigo=5632965) (DOF, 18 de octubre de 2021).
 - Esquema `tdCFDI.xsd` del SAT: patrón oficial del RFC (`t_RFC`).
-- Para contrastar los algoritmos: [python-stdnum](https://github.com/arthurdejong/python-stdnum) (`stdnum/mx/curp.py` y `rfc.py`). El código de Homoclave es propio.
+- Certificados de prueba del SAT: diez RFC que sirven de casos de referencia; las cinco personas físicas fijan las letras, la homoclave y el dígito.
+- Para contrastar algoritmos y catálogos: [python-stdnum](https://github.com/arthurdejong/python-stdnum) y [rfc-facil](https://github.com/josketres/rfc-facil). El código de Homoclave es propio.
 
 ---
 
 ## 5. Fases
 
-1. Estructura inicial: plan, licencia y configuración (en `main`).
-2. Núcleo de la CURP y del RFC.
-3. Datos de la persona: reglas de nombres, correspondencia y cálculo.
-4. Integración con `System.Text.Json` y `DataAnnotations`.
-5. Pruebas.
-6. Paquete NuGet, README, ejemplo y CI (de la 2 a la 6, en la rama `implementacion`).
-7. Publicación en nuget.org: la hace el autor.
+1. ✔ Estructura inicial: plan, licencia y configuración (en `main`).
+2. ✔ Núcleo de la CURP y del RFC.
+3. ✔ Datos de la persona: reglas de nombres, correspondencia y cálculo.
+4. ✔ Integración con `System.Text.Json` y `DataAnnotations`.
+5. ✔ Pruebas: 145, en .NET 8, 10 y 11.
+6. ✔ Paquete NuGet, README, ejemplo y CI (de la 2 a la 6, en la rama `implementacion`). Hechas el 30 de noviembre de 2026.
+7. Publicación en nuget.org: la hace el autor (pasos al principio de `.github/workflows/publicar.yml`).

@@ -1,0 +1,47 @@
+# Al crear una etiqueta vX.Y.Z, publica el paquete en nuget.org con Trusted Publishing: nuget.org entrega una llave
+# temporal a este flujo, así que no se guarda ninguna llave en GitHub.
+#
+# Una sola vez, antes de la primera etiqueta:
+#   1. En nuget.org > tu usuario > Trusted Publishing, agrega una política: dueño RafaelLeonTorres, repositorio
+#      homoclave, archivo de flujo publicar.yml.
+#   2. En GitHub > Settings > Secrets and variables > Actions, crea el secreto NUGET_USER con tu nombre de usuario
+#      de nuget.org (no el correo).
+name: Publicar
+
+on:
+  push:
+    tags: ["v*"]
+
+jobs:
+  publicar:
+    name: Publicar en nuget.org
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: |
+            8.0.x
+            10.0.x
+          global-json-file: global.json
+      - name: Probar
+        run: dotnet test Homoclave.slnx --configuration Release
+      - name: Empaquetar
+        run: dotnet pack src/Homoclave/Homoclave.csproj --configuration Release --output artifacts
+      - name: La etiqueta debe coincidir con la versión del paquete
+        run: test -f "artifacts/Homoclave.${GITHUB_REF_NAME#v}.nupkg"
+      - name: Pedir la llave temporal a nuget.org
+        id: nuget
+        uses: NuGet/login@v1
+        with:
+          user: ${{ secrets.NUGET_USER }}
+      # Sube el .nupkg y, junto con él, el paquete de símbolos (.snupkg).
+      - name: Publicar
+        run: >
+          dotnet nuget push "artifacts/*.nupkg"
+          --api-key "${{ steps.nuget.outputs.NUGET_API_KEY }}"
+          --source https://api.nuget.org/v3/index.json
+          --skip-duplicate
