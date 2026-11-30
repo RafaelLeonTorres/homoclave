@@ -1,0 +1,17 @@
+# .NET
+bin/
+obj/
+artifacts/
+*.user
+*.suo
+.vs/
+TestResults/
+coverage/
+*.trx
+*.nupkg
+*.snupkg
+
+# Editores y sistema operativo
+.idea/
+Thumbs.db
+.DS_Store
